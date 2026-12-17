@@ -1,10 +1,10 @@
-# OnlineFS
+# HELESYS — Hiblow Electronic Leave System
 
-OnlineFS is leave-filing and approval application. The current system is split across:
+HELESYS is a leave-filing and approval application. The current system is split across:
 
-- React/TypeScript/PWA frontend: 
-- ASP.NET Core/EF Core/SQLite backend: 
-- Production SQLite database: 
+- React/TypeScript/PWA frontend
+- ASP.NET Core/EF Core/SQLite backend
+- Production SQLite database
 
 ## Capabilities
 

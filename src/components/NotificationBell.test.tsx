@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { NotificationBell } from './NotificationBell';
@@ -23,6 +23,19 @@ async function openPreview() {
 }
 
 describe('notification preview interactions', () => {
+  it('does not restore an old unread count when a stale fetch finishes after workflow refresh', async () => {
+    let completeOld!: (value: any) => void;
+    vi.mocked(NotificationService.getNotificationsForUser).mockImplementationOnce(() => new Promise(resolve => { completeOld = resolve; }));
+    vi.mocked(NotificationService.getUnreadCount).mockResolvedValueOnce(1);
+    render(<MemoryRouter><NotificationBell /></MemoryRouter>);
+    vi.mocked(NotificationService.getNotificationsForUser).mockResolvedValueOnce({ items: [], total: 0, page: 1, pageSize: 10 });
+    vi.mocked(NotificationService.getUnreadCount).mockResolvedValueOnce(0);
+    act(() => vi.mocked(NotificationService.subscribe).mock.calls[0][0]());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Notifications: 0 unread' })).toBeInTheDocument());
+    await act(async () => completeOld({ items: [], total: 1 }));
+    expect(screen.getByRole('button', { name: 'Notifications: 0 unread' })).toBeInTheDocument();
+  });
+
   it('retains the complete title and message and opens the selected notification', async () => {
     const sheet = await openPreview();
     expect(within(sheet).getByText(title)).toBeInTheDocument();

@@ -1,3 +1,5 @@
+import { APP_NAME, APP_FULL_NAME } from './brand';
+
 export interface TutorialStep {
   id: string;
   title: string;
@@ -10,8 +12,8 @@ const nav = (label: string) => `#primary-navigation button[aria-label="${label}"
 export function getTutorialSteps(capabilities: readonly string[]): TutorialStep[] {
   const has = (capability: string) => capabilities.includes(capability);
   const steps: TutorialStep[] = [{
-    id: 'welcome', title: 'Welcome to OnlineFS', target: '.main-header',
-    description: 'OnlineFS organizes your work into workspaces based on your account access. This tour highlights the navigation available to you. Use Next and Back to explore, or Skip tutorial at any time.'
+    id: 'welcome', title: `Welcome to ${APP_NAME}`, target: '.main-header',
+    description: `${APP_FULL_NAME} shows the workspaces available to your account. Use Next and Back to explore, or skip the tour at any time.`
   }];
   if (has('PersonalLeave')) steps.push(
     { id: 'personal', title: 'My Dashboard', target: nav('My Dashboard'), description: 'View your leave calendar, current balances, and recent requests. Select a request to see its details and supporting attachments.' },
@@ -34,7 +36,7 @@ export function getTutorialSteps(capabilities: readonly string[]): TutorialStep[
   );
   steps.push(
     { id: 'notifications', title: 'Your notifications', target: '.main-header button[aria-label^="Notifications:"]', description: 'Open the notification bell to see alerts addressed to you. Workspace notification links in the sidebar open the corresponding inbox when available.' },
-    { id: 'theme', title: 'Choose a color theme', target: '#theme-preference', description: 'Choose light mode, dark mode, or follow your device’s theme. This preference changes the appearance of OnlineFS.' },
+    { id: 'theme', title: 'Choose a color theme', target: '#theme-preference', description: 'Choose light mode, dark mode, or follow your device’s theme. Your choice applies to this device.' },
     { id: 'restart', title: 'You’re ready to get started', target: '[data-tutorial="launcher"]', description: 'Finish this tour, then open a workspace from the navigation. You can restart the complete walkthrough any time using Get Started in the header.' }
   );
   return steps;

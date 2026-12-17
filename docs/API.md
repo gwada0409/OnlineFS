@@ -1,4 +1,4 @@
-# OnlineFS API reference
+# HELESYS API reference
 
 ## Sick Leave review and grouped signatories
 

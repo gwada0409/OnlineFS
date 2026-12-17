@@ -1,7 +1,17 @@
+import { APP_NAME, APP_FULL_NAME } from '../lib/brand';
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { AuthAPI } from '../lib/api';
 import { Lock, User, Hash, Eye, EyeOff, ArrowRight, ArrowLeft, AlertTriangle } from 'lucide-react';
+
+function LoginBrand() {
+  return (
+    <div className="login-brand">
+      <h2>{APP_NAME}</h2>
+      <span>{APP_FULL_NAME}</span>
+    </div>
+  );
+}
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
@@ -121,7 +131,7 @@ export const LoginPage: React.FC = () => {
     <div className="login-page w-full min-h-screen flex items-center justify-center p-4">
       <div className={`login-container-wrapper ${mode === 'admin' ? 'right-panel-active' : ''} ${error ? 'login-shake' : ''}`} key={shakeKey}>
         
-        {/* Mobile Switcher (Visible only on mobile) */}
+        <div className="mobile-login-brand"><LoginBrand /></div>
         <div className="mobile-switcher p-4">
           <button className={`btn flex-1 ${mode === 'employee' ? 'btn-primary' : 'btn-outline'}`} onClick={() => { setMode('employee'); setError(''); }} type="button">
             <User size={16} /> Employee
@@ -213,20 +223,20 @@ export const LoginPage: React.FC = () => {
         <div className="login-overlay-container">
           <div className="login-overlay-inner">
             <div className="login-overlay">
-              <div className="overlay-panel overlay-left text-white">
+              <div className="overlay-panel overlay-left text-white" aria-hidden={mode !== 'admin'}>
                 <div className="mb-6 opacity-100">
-                  <img src="/app_icon.png" alt="Logo" style={{ width: 64, height: 64, objectFit: 'contain', margin: '0 auto' }} />
+                  <img src="/app_icon.png" alt="" style={{ width: 64, height: 64, objectFit: 'contain', margin: '0 auto' }} />
                 </div>
-                <h2 className="text-4xl font-bold mb-4 tracking-tight">Leave System</h2>
+                <LoginBrand />
                 <p className="text-base opacity-80 max-w-[260px] leading-relaxed">
                   System administration portal for managing employees, leave balances, and settings.
                 </p>
               </div>
-              <div className="overlay-panel overlay-right text-white">
+              <div className="overlay-panel overlay-right text-white" aria-hidden={mode !== 'employee'}>
                 <div className="mb-6 opacity-100">
-                  <img src="/app_icon.png" alt="Logo" style={{ width: 64, height: 64, objectFit: 'contain', margin: '0 auto' }} />
+                  <img src="/app_icon.png" alt="" style={{ width: 64, height: 64, objectFit: 'contain', margin: '0 auto' }} />
                 </div>
-                <h2 className="text-4xl font-bold mb-4 tracking-tight">Leave System</h2>
+                <LoginBrand />
                 <p className="text-base opacity-80 max-w-[260px] leading-relaxed">
                   Welcome back! Log in to file your leave and view your leave balances.
                 </p>

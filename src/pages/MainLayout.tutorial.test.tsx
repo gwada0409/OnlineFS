@@ -41,9 +41,9 @@ describe('tutorial discovery and navigation integration', () => {
     account(['PersonalLeave']);
     localStorage.setItem('onlinefs-sidebar-collapsed', 'true');
     render(<MemoryRouter><MainLayout /><div className="page-container"><header className="page-header" /><div className="stat-grid" /><div className="balance-grid" /><div data-tutorial="dashboard-recent" /></div></MemoryRouter>);
-    expect(screen.getByText('New to OnlineFS?')).toBeInTheDocument();
+    expect(screen.getByText('New to HELESYS?')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Maybe later' }));
-    expect(screen.queryByText('New to OnlineFS?')).not.toBeInTheDocument();
+    expect(screen.queryByText('New to HELESYS?')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Get Started' }));
     expect(screen.getByText('Step 1 of 5')).toBeInTheDocument();
     expect(document.querySelector('.app-layout')).not.toHaveClass('sidebar-collapsed');
@@ -57,12 +57,12 @@ describe('tutorial discovery and navigation integration', () => {
     account(['PersonalLeave']);
     localStorage.setItem(tutorialStorageKey(1, ['PersonalLeave']), 'finished');
     const view = render(<MemoryRouter><MainLayout /></MemoryRouter>);
-    expect(screen.queryByText('New to OnlineFS?')).not.toBeInTheDocument();
+    expect(screen.queryByText('New to HELESYS?')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Get Started' })).toBeInTheDocument();
     view.unmount();
     account(['PersonalLeave'], 2);
     render(<MemoryRouter><MainLayout /></MemoryRouter>);
-    expect(screen.getByText('New to OnlineFS?')).toBeInTheDocument();
+    expect(screen.getByText('New to HELESYS?')).toBeInTheDocument();
   });
   it('returns keyboard focus to the persistent launcher after closing an invited tour', async () => {
     account(['PersonalLeave']);

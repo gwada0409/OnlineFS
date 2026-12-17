@@ -69,19 +69,38 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setCapabilities(user?.capabilities || legacyCapabilities(user));
     if (!token) { setAccessLoading(false); return; }
     setAccessLoading(true);
-    const refreshAccess = () => api.get<{ capabilities: string[] }>('/auth/access').then(response => {
-      if (active) {
+    let refreshVersion = 0;
+    const refreshAccess = async () => {
+      const version = ++refreshVersion;
+      try {
+        const response = await api.get<{ role: string; capabilities: string[] }>('/auth/access');
+        if (!active || version !== refreshVersion) return;
         setCapabilities(response.data.capabilities);
-        setUser(previous => previous ? { ...previous, capabilities: response.data.capabilities } : null);
+        setUser(previous => {
+          if (!previous) return null;
+          const updated = { ...previous, role: response.data.role, orgRole: response.data.role, capabilities: response.data.capabilities, isApprover: response.data.capabilities.includes('Approvals') };
+          sessionStorage.setItem('user', JSON.stringify(updated));
+          return updated;
+        });
+      } catch {
+        if (active && version === refreshVersion) setCapabilities([]);
+      } finally {
+        if (active && version === refreshVersion) setAccessLoading(false);
       }
-    }).catch(() => {
-      if (active) {
-        setCapabilities([]);
-      }
-    }).finally(() => { if (active) setAccessLoading(false); });
+    };
+    const refreshWhenVisible = () => { if (document.visibilityState === 'visible') void refreshAccess(); };
     void refreshAccess();
     window.addEventListener('onlinefs:organization-changed', refreshAccess);
-    return () => { active = false; window.removeEventListener('onlinefs:organization-changed', refreshAccess); };
+    window.addEventListener('focus', refreshAccess);
+    window.addEventListener('online', refreshAccess);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
+    return () => {
+      active = false;
+      window.removeEventListener('onlinefs:organization-changed', refreshAccess);
+      window.removeEventListener('focus', refreshAccess);
+      window.removeEventListener('online', refreshAccess);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
+    };
   }, [token]);
 
   const login = (newToken: string, newUser: User) => {

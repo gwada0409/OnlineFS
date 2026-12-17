@@ -1,10 +1,14 @@
+import { APP_NAME, APP_TITLE, APP_FULL_NAME } from './src/lib/brand.ts'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
   test: {
+    // Cross-application UI checks must share the renderer and router instances.
+    alias: Object.fromEntries(['react', 'react-dom', 'react-router', 'react-router-dom', 'lucide-react', 'axios'].map(name => [name, fileURLToPath(new URL(`./node_modules/${name}`, import.meta.url))])),
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
@@ -23,9 +27,9 @@ export default defineConfig({
       includeAssets: ['favicon.png', 'logo.png', 'app_icon.png', 'apple-touch-icon.png', 'offline.html'],
       manifest: {
         id: '/',
-        name: 'Online Filing System',
-        short_name: 'OnlineFS',
-        description: 'Secure online leave filing, approval, and request tracking for HIBLOW Philippines Inc.',
+        name: APP_TITLE,
+        short_name: APP_NAME,
+        description: `${APP_FULL_NAME} for leave filing, approvals, and request tracking at HIBLOW Philippines Inc.`,
         start_url: '/', scope: '/', display: 'standalone',
         background_color: '#081120', theme_color: '#2563eb',
         categories: ['business', 'productivity'],

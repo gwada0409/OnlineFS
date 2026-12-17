@@ -41,6 +41,7 @@ describe('mobile workspace navigation', () => {
     show();
     fireEvent.click(screen.getByRole('button', { name: 'More navigation' }));
     const drawer = screen.getByRole('dialog', { name: 'Navigation and settings' });
+    expect(within(drawer).getByRole('heading', { name: 'Explore HELESYS' })).toBeVisible();
     expect(within(drawer).getByRole('button', { name: 'My Requests' })).toBeInTheDocument();
     expect(within(drawer).queryByRole('button', { name: 'Departments' })).not.toBeInTheDocument();
     expect(within(drawer).queryByRole('button', { name: 'System Operations' })).not.toBeInTheDocument();

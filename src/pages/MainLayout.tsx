@@ -1,3 +1,4 @@
+import { APP_NAME, APP_FULL_NAME } from '../lib/brand';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -198,7 +199,7 @@ export const MainLayout: React.FC = () => {
       <main className="main-content">
         <header className="main-header flex items-center justify-between px-4 sm:px-6 md:px-8 py-3 sm:py-3.5 border-b border-border bg-base/80 backdrop-blur-md sticky top-0 z-[60]">
           <div className="main-header-title flex items-center gap-3">
-            <span className="text-xs font-semibold text-text-muted tracking-wide min-w-0 truncate" title={sectionTitle}>HIBLOW · {sectionTitle}</span>
+            <span className="text-xs font-semibold text-text-muted tracking-wide min-w-0 truncate" title={`${APP_FULL_NAME} · ${sectionTitle}`}><strong className="text-primary tracking-wider">{APP_NAME}</strong> · {sectionTitle}</span>
           </div>
           <div className="main-header-controls flex items-center gap-3">
             <button type="button" data-tutorial="launcher" className="btn btn-outline btn-sm tutorial-launcher" onClick={startTutorial}>
@@ -226,9 +227,9 @@ export const MainLayout: React.FC = () => {
           </div>
         </header>
         <div className="page-container">
-          {!tutorialSeen && !tutorialOpen && <section className="glass-card tutorial-invitation" aria-label="Welcome to OnlineFS">
+          {!tutorialSeen && !tutorialOpen && <section className="glass-card tutorial-invitation" aria-label={`Welcome to ${APP_NAME}`}>
             <Compass size={24} className="text-primary" aria-hidden="true" />
-            <div><strong>New to OnlineFS?</strong><p className="text-sm text-muted">Take a short tour of the features available to your account.</p></div>
+            <div><strong>New to {APP_NAME}?</strong><p className="text-sm text-muted">Take a short tour of the features available to your account.</p></div>
             <button type="button" className="btn btn-primary btn-sm" onClick={startTutorial}>Start tutorial</button>
             <button type="button" className="btn btn-ghost btn-sm" onClick={dismissTutorialInvitation}>Maybe later</button>
           </section>}

@@ -1,6 +1,6 @@
 # Application themes
 
-OnlineFS supports Light, Dark, and System themes. The header's **Color theme** selector is keyboard-operable; the choice is saved as `onlinefs-theme` in `localStorage`. With System selected (the default), the app follows `prefers-color-scheme` and reacts when the operating-system setting changes.
+HELESYS supports Light, Dark, and System themes. The header's **Color theme** selector is keyboard-operable; the choice is saved as `onlinefs-theme` in `localStorage`. With System selected (the default), the app follows `prefers-color-scheme` and reacts when the operating-system setting changes.
 
 `index.html` contains a small synchronous bootstrap that reads the saved preference and applies `data-theme` to `<html>` before the application bundle paints. `ThemeProvider` in `src/contexts/ThemeContext.tsx` owns the runtime preference, system preference listener, document color scheme, and browser theme color. Use `useTheme()` when a component needs to read or change the preference.
 

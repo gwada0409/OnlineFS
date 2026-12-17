@@ -100,9 +100,11 @@ export const NotificationsPage: React.FC = () => {
   const loadMore = async () => {
     if (!user?.id || loadingMore || notifications.length >= total) return;
     setLoadingMore(true);
+    const version = loadVersion.current;
     const nextPage = page + 1;
     try {
       const result = await NotificationService.getNotificationsForUser(user.id, workspace, category || undefined, nextPage, 30);
+      if (version !== loadVersion.current) return;
       setNotifications(current => [...current, ...result.items.filter(item => !current.some(existing => existing.id === item.id))]);
       setTotal(result.total);
       setPage(nextPage);

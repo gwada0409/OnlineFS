@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+import { APP_NAME } from './lib/brand';
 import { clientsClaim } from 'workbox-core';
 import { cleanupOutdatedCaches, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute, NavigationRoute } from 'workbox-routing';
@@ -23,7 +24,7 @@ self.addEventListener('push', event => {
   const data = event.data.json();
   event.waitUntil((async () => {
     if ('setAppBadge' in self.navigator && Number.isFinite(data.badgeCount)) await (self.navigator as any).setAppBadge(data.badgeCount);
-    await self.registration.showNotification(data.title || 'OnlineFS update', {
+    await self.registration.showNotification(data.title || `${APP_NAME} update`, {
       body: data.message || 'A request has been updated.', icon: '/pwa-192x192.png', badge: '/pwa-192x192.png',
       tag: data.tag || `onlinefs-${data.id}`, data: { url: data.actionUrl || '/notifications', notificationId: data.id },
     });

@@ -15,6 +15,7 @@ export const NotificationBell: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const loadVersion = useRef(0);
   const menuRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const mobile = useMobileViewport();
@@ -26,7 +27,7 @@ export const NotificationBell: React.FC = () => {
         void loadNotifications();
         if (notification) toast.info(notification.title);
       });
-      return unsubscribe;
+      return () => { ++loadVersion.current; unsubscribe(); };
     }
   }, [user?.id]);
 
@@ -42,11 +43,13 @@ export const NotificationBell: React.FC = () => {
 
   const loadNotifications = async () => {
     if (!user?.id) return;
+    const version = ++loadVersion.current;
     try {
       const [items, count] = await Promise.all([
         NotificationService.getNotificationsForUser(user.id, undefined, undefined, 1, 10),
         NotificationService.getUnreadCount(user.id)
       ]);
+      if (version !== loadVersion.current) return;
       setNotifications(items.items);
       setUnreadCount(count);
     } catch (error) {

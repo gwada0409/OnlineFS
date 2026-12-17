@@ -1,3 +1,4 @@
+import { APP_NAME } from '../lib/brand';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Bell, Compass, LogOut, Menu, X } from 'lucide-react';
@@ -43,7 +44,7 @@ export function MobileNavigation({ onLogout, onStartTutorial }: { onLogout: () =
     </nav>
     {open && <DialogOverlay label="Navigation and settings" onClose={() => setOpen(false)} closeOnBackdrop>
       <div className="modal-content mobile-navigation-sheet">
-        <div className="modal-header"><div><h2>Explore OnlineFS</h2><p className="text-sm text-muted">{user?.username} · {user?.role}</p></div><button type="button" className="modal-close" aria-label="Close navigation" onClick={() => setOpen(false)}><X size={20} /></button></div>
+        <div className="modal-header"><div><h2>Explore {APP_NAME}</h2><p className="text-sm text-muted">{user?.username} · {user?.role}</p></div><button type="button" className="modal-close" aria-label="Close navigation" onClick={() => setOpen(false)}><X size={20} /></button></div>
         <nav aria-label="All workspaces" className="mobile-workspaces">
           {[...new Set(items.map(item => item.section))].map(section => <section key={section}>
             <h3>{section}</h3>

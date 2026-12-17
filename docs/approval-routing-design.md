@@ -1,9 +1,9 @@
-# OnlineFS Approval Routing System Architecture & Design Specification
+# HELESYS Approval Routing System Architecture & Design Specification
 
 The current HR-first Sick Leave rule, grouped stage decisions, optional Noted by stage, and preserved request snapshots are documented in [Sick Leave review and grouped signatories](SICK_LEAVE_APPROVALS.md). That guide supersedes the original sequential-routing and reconciliation behavior described below.
 
 ## Overview
-This document specifies the architecture, data models, API contracts, resolution priority, delegation mechanics, and migration plan for the OnlineFS Approval Routing System.
+This document specifies the architecture, data models, API contracts, resolution priority, delegation mechanics, and migration plan for the HELESYS Approval Routing System.
 
 ---
 

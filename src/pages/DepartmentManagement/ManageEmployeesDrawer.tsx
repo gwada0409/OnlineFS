@@ -1,3 +1,4 @@
+import { APP_NAME } from '../../lib/brand';
 import React, { useState, useEffect, useMemo } from 'react';
 import { X, Search, Users, Check, AlertCircle } from 'lucide-react';
 import type { DepartmentNode, HREmployee, DepartmentMember } from '../../lib/api';
@@ -139,7 +140,7 @@ export const ManageEmployeesDrawer: React.FC<ManageEmployeesDrawerProps> = ({
                 Manage Leave Routing &bull; {selectedUnit.name}
               </h2>
               <p className="text-xs text-muted-foreground">
-                Assign employees to this OnlineFS route. Their AutoID department will not change.
+                Assign employees to this {APP_NAME} route. Their AutoID department will not change.
               </p>
             </div>
           </div>

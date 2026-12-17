@@ -13,10 +13,13 @@ let fallbackAttempts = 0;
 let refreshTimer: number | null = null;
 
 const notifySubscribers = (notification?: NotificationItem) => subscribers.forEach(callback => callback(notification));
+window.addEventListener('onlinefs:notifications-changed', () => notifySubscribers());
 const scheduleRefresh = () => {
   if (refreshTimer !== null) return;
   refreshTimer = window.setTimeout(() => { refreshTimer = null; notifySubscribers(); }, 100);
 };
+window.addEventListener('focus', scheduleRefresh);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') scheduleRefresh(); });
 const stopFallback = () => { if (fallbackTimer !== null) window.clearInterval(fallbackTimer); fallbackTimer = null; fallbackAttempts = 0; };
 const startFallback = () => {
   if (fallbackTimer !== null || fallbackAttempts >= 20) return;
@@ -39,6 +42,7 @@ const startConnection = async () => {
     connection.on('NotificationCreated', scheduleRefresh);
     connection.on('ReceiveNotification', scheduleRefresh);
     connection.on('LeaveRequestUpdated', scheduleRefresh);
+    connection.on('ApprovalQueueChanged', scheduleRefresh);
     connection.on('NotificationAvailable', async (event: { id: number }) => {
       if (delivered.has(event.id)) return;
       delivered.add(event.id);

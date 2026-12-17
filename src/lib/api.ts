@@ -389,6 +389,11 @@ export const AuthAPI = {
     api.post<{ token: string; user: { id: number; username: string; role: string }; requiresPinChange?: boolean }>('/auth/employee-login', data).then(r => r.data),
 };
 
+const refreshNotifications = <T,>(data: T): T => {
+  window.dispatchEvent(new Event('onlinefs:notifications-changed'));
+  return data;
+};
+
 export const LeaveAPI = {
   getLineLeaderOptions: () => api.get<{ requiresSelection: boolean; departmentName?: string; lineLeaders: { id: number; fullName: string; position: string }[] }>('/leave/line-leader-options').then(r => r.data),
   getMyProfile: () => api.get<HREmployee>('/leave/my-profile').then(r => r.data),
@@ -410,8 +415,8 @@ export const LeaveAPI = {
   getMyRequests: (status?: string) => api.get<LeaveRequest[]>('/leave/my-requests', { params: { status } }).then(r => r.data),
   getRequest: (id: number) => api.get<LeaveRequestDetail>('/leave/' + id).then(r => r.data),
   getAttachment: (id: number) => api.get<Blob>('/leave/attachments/' + id, { responseType: 'blob' }).then(r => r.data),
-  cancel: (id: number) => api.put('/leave/' + id + '/cancel').then(r => r.data),
-  requestCancellation: (id: number, reason: string) => api.post('/leave/' + id + '/request-cancellation', { reason }).then(r => r.data),
+  cancel: (id: number) => api.put('/leave/' + id + '/cancel').then(r => refreshNotifications(r.data)),
+  requestCancellation: (id: number, reason: string) => api.post('/leave/' + id + '/request-cancellation', { reason }).then(r => refreshNotifications(r.data)),
   deleteRequest: (id: number) => api.delete('/leave/' + id).then(r => r.data),
   getHistory: (employeeId?: number, year?: number) => api.get<LeaveRequest[]>('/leave/history', { params: { employeeId, year } }).then(r => r.data),
   uploadAttachment: (id: number, file: File, onUploadProgress?: (progressEvent: any) => void) => {
@@ -448,9 +453,9 @@ export const ApprovalAPI = {
   getPendingLeaveSummary: (leaveRequestId: number, year?: number) =>
     api.get<PendingApprovalLeaveSummary>(`/approval/${leaveRequestId}/leave-summary`, { params: { year } }).then(r => r.data),
   approve: (leaveRequestId: number, data: { remarks?: string; signatureData?: string; fitnessAssessment?: string; expectedDateTo?: string }) =>
-    api.post('/approval/' + leaveRequestId + '/approve', data).then(r => r.data),
+    api.post('/approval/' + leaveRequestId + '/approve', data).then(r => refreshNotifications(r.data)),
   disapprove: (leaveRequestId: number, data: { remarks?: string; reasonForRejection?: string; signatureData?: string }) =>
-    api.post('/approval/' + leaveRequestId + '/disapprove', data).then(r => r.data),
+    api.post('/approval/' + leaveRequestId + '/disapprove', data).then(r => refreshNotifications(r.data)),
   getTeamCalendar: (month?: number, year?: number) =>
     api.get('/approval/team-calendar', { params: { month, year } }).then(r => r.data),
   getAllPending: () => api.get('/approval/all-pending').then(r => r.data),

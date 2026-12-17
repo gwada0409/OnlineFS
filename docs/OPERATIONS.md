@@ -39,7 +39,7 @@ The ZIP contains sensitive employee records and key material. Keep server-side b
 
 Environment secrets (including `JWT__SIGNINGKEY`, VAPID overrides, database credentials, and CORS origins), deployment files, Data Protection configuration outside the default key ring, and generated output folders are not included. Maintain those separately. `AppSettings.OutputFolder` may point outside the application data directory, so generated files in that location are not collected. New archives can contain up to 20 GB of expanded data and 10 GB compressed. Compression uses the ZIP Fastest setting to reduce backup time, so files may be larger than with maximum compression. Ensure the server has temporary disk space for the database snapshot and ZIP while creating a backup. Restore needs space for the uploaded ZIP, extracted contents, candidate database, and pre-restore safety backup. Restore uploads use parallel 8 MiB chunks, stay below proxied request-body limits, allow retrying identical chunks, and expire if left incomplete for two hours. At most two uploads are active per backend process. Backup downloads stream directly to disk in browsers that support the File System Access API; other browsers use an in-memory download and may need enough available memory for the full archive. Previewed restores remain staged in the backend process for 20 minutes; preview and apply must reach the same backend instance. The current SQLite deployment uses one backend instance. Multi-instance deployment would need shared staging/session affinity and shared consistent storage, and is not supported by the present SQLite setup. A manifest detects accidental or untrusted changes only when the archive's manifest remains trustworthy; it is not a digital signature. Keep backups in trusted storage. Legacy ZIPs without a manifest can be previewed after SQLite integrity and schema checks, but do not have per-file hashes.
 
-Cloudflare request-size limits are plan-dependent. Cloudflare documents maximum uploads of 100 MB on Free/Pro, 200 MB on Business, and up to 5 GB on Enterprise; a tunnel does not make one oversized request smaller. OnlineFS sends restore archives in 8 MiB requests to avoid that per-request cap. Backup downloads are HTTP responses and use streaming/range support; the request upload limit is not the same as a download-size limit.
+Cloudflare request-size limits are plan-dependent. Cloudflare documents maximum uploads of 100 MB on Free/Pro, 200 MB on Business, and up to 5 GB on Enterprise; a tunnel does not make one oversized request smaller. HELESYS sends restore archives in 8 MiB requests to avoid that per-request cap. Backup downloads are HTTP responses and use streaming/range support; the request upload limit is not the same as a download-size limit.
 
 Recovery using the admin interface:
 
@@ -61,7 +61,7 @@ docker compose build
 docker compose up -d
 ```
 
-OnlineFS is exposed on port 8082 by default. The backend database persists in `./data`; back up that directory before upgrades. Compose intentionally fails fast if the signing key is absent.
+HELESYS is exposed on port 8082 by default. The backend database persists in `./data`; back up that directory before upgrades. Compose intentionally fails fast if the signing key is absent.
 
 ## Release checklist
 

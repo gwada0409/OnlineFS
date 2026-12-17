@@ -17,11 +17,11 @@ Use Department route preview for the employee. Confirm current `DepartmentId`, d
 
 ## Notifications update in-app but Windows toast is absent
 
-Confirm browser permission is Allowed, the PWA is installed, the device subscription is active, Windows Focus/Do Not Disturb is off, and OnlineFS appears in Windows notification settings after a successful system notification. SignalR updates the in-app counter; Windows toasts require Web Push/service-worker delivery and matching preferences.
+Confirm browser permission is Allowed, the PWA is installed, the device subscription is active, Windows Focus/Do Not Disturb is off, and HELESYS appears in Windows notification settings after a successful system notification. SignalR updates the in-app counter; Windows toasts require Web Push/service-worker delivery and matching preferences.
 
 ## PWA does not update
 
-Reload while online and accept the update prompt. If the installed app is stuck, close all OnlineFS windows, reopen, and inspect the service worker with browser application tools. API and SignalR responses are NetworkOnly and must never be recovered from cache.
+Reload while online and accept the update prompt. If the installed app is stuck, close all HELESYS windows, reopen, and inspect the service worker with browser application tools. API and SignalR responses are NetworkOnly and must never be recovered from cache.
 
 ## CSV report fails
 

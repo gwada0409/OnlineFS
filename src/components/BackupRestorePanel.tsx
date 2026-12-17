@@ -1,3 +1,4 @@
+import { APP_NAME } from '../lib/brand';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { AlertTriangle, Archive, CheckCircle2, Download, RefreshCw, RotateCcw, ShieldCheck, Upload } from 'lucide-react';
 import api, { getApiErrorMessage } from '../lib/api';
@@ -17,7 +18,7 @@ const downloadBackup = async (method: 'GET' | 'POST', path: string, suggestedNam
   const picker = (window as Window & { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
   // Call the picker before the first await so the browser can treat it as a direct user action.
   const fileHandle = picker
-    ? await picker({ suggestedName, types: [{ description: 'OnlineFS backup', accept: { 'application/zip': ['.zip'] } }] })
+    ? await picker({ suggestedName, types: [{ description: `${APP_NAME} backup`, accept: { 'application/zip': ['.zip'] } }] })
     : null;
   const token = sessionStorage.getItem('token');
   const response = await fetch(`/api${path}`, { method, headers: token ? { Authorization: `Bearer ${token}` } : undefined });
@@ -153,7 +154,7 @@ export const BackupRestorePanel = () => {
   const createBackup = async () => {
     setBusy('create'); setError(''); setStatus('Pausing API work briefly while a consistent database snapshot and application files are packaged…');
     try {
-      const suggestedName = `OnlineFS_Backup_${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}.zip`;
+      const suggestedName = `${APP_NAME}_Backup_${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}.zip`;
       const filename = await downloadBackup('POST', '/backup/create', suggestedName, (loaded, total) => {
         setStatus(total ? `Downloading backup to disk… ${Math.min(99, Math.floor(loaded * 100 / total))}%` : `Downloading backup to disk… ${formatBytes(loaded)}`);
       });
@@ -264,7 +265,7 @@ export const BackupRestorePanel = () => {
 
   const applyRestore = async () => {
     if (!preview || confirmation !== 'RESTORE') return;
-    setBusy('restore'); setError(''); setStatus('Applying restore. OnlineFS requests will be paused briefly…');
+    setBusy('restore'); setError(''); setStatus(`Applying restore. ${APP_NAME} requests will be paused briefly…`);
     try {
       const response = await api.post<{ message: string; safetyBackupName: string; restoredFiles: number; completedAt: string; warning?: string }>('/backup/restore/apply', {
         restoreId: preview.restoreId,

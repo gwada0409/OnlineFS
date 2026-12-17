@@ -1,3 +1,4 @@
+import { APP_NAME } from '../lib/brand';
 import api, { getApiErrorMessage } from '../lib/api';
 
 export interface PushDevice { id: number; deviceLabel: string; createdAt: string; updatedAt: string; lastSuccessfulDeliveryAt?: string; lastFailureAt?: string; isActive: boolean }
@@ -32,7 +33,7 @@ export const PushService = {
     if (!json.keys?.p256dh || !json.keys?.auth) throw new Error('The browser did not provide valid push encryption keys. Remove the site notification permission and enable it again.');
     try { await api.post('/push/subscriptions', { endpoint: subscription.endpoint, publicKey: json.keys.p256dh, authenticationSecret: json.keys.auth, deviceLabel: deviceLabel() }); }
     catch (error) { throw new Error(getApiErrorMessage(error, 'The server could not register this device. Sign in again and retry.')); }
-    await registration.showNotification('OnlineFS notifications enabled', {
+    await registration.showNotification(`${APP_NAME} notifications enabled`, {
       body: 'Windows notifications are ready on this device.',
       icon: '/pwa-192x192.png',
       badge: '/pwa-192x192.png',
@@ -42,9 +43,9 @@ export const PushService = {
   },
   async testNotification(): Promise<void> {
     if (!PushService.supported()) throw new Error('Windows notifications are not supported on this device.');
-    if (Notification.permission !== 'granted') throw new Error('Allow notifications for OnlineFS before sending a test.');
+    if (Notification.permission !== 'granted') throw new Error(`Allow notifications for ${APP_NAME} before sending a test.`);
     const registration = await navigator.serviceWorker.ready;
-    await registration.showNotification('OnlineFS test notification', {
+    await registration.showNotification(`${APP_NAME} test notification`, {
       body: 'Windows 11 notifications are connected successfully.',
       icon: '/pwa-192x192.png',
       badge: '/pwa-192x192.png',
